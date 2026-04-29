@@ -1,0 +1,403 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+}
+
+/* Green Header */
+.login-header {
+  background: #28a745;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-icon {
+  font-size: 20px;
+  background: rgba(255,255,255,0.2);
+  padding: 6px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Content Area */
+.login-content {
+  padding: 25px 25px 20px;
+}
+
+.login-content h2 {
+  text-align: center;
+  color: #666;
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Form Styling */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e1e5e9;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #28a745;
+}
+
+.form-input::placeholder {
+  color: #aaa;
+}
+
+/* Form Actions - BULLETPROOF HORIZONTAL LAYOUT */
+.form-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 18px !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+/* Buttons - FORCE HORIZONTAL ON ALL DEVICES */
+.btn {
+  padding: 9px 18px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+
+.btn-forgot {
+  background: #fd7e14 !important;
+  color: white !important;
+  width: auto !important;
+  min-width: 120px !important;
+  max-width: 140px !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+}
+
+.btn-forgot:hover {
+  background: #e8690b !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-signin {
+  background: #28a745 !important;
+  color: white !important;
+  width: auto !important;
+  min-width: 80px !important;
+  max-width: 100px !important;
+  font-size: 12px !important;
+  padding: 8px 16px !important;
+}
+
+.btn-signin:hover {
+  background: #218838 !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* BULLETPROOF MOBILE LAYOUT - WORKS ON ALL PHONES */
+@media screen and (max-width: 768px) {
+  .login-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 100vh !important;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%) !important;
+  }
+  
+  .login-card {
+    max-width: 95% !important;
+    width: 95% !important;
+    margin: 15px auto 0 auto !important;
+  }
+  
+  .login-header {
+    padding: 15px 20px !important;
+  }
+  
+  .login-content {
+    padding: 25px 20px 20px !important;
+  }
+  
+  /* FORCE BUTTONS TO STAY HORIZONTAL - NO EXCEPTIONS */
+  .form-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    margin-top: 18px !important;
+  }
+  
+  .btn {
+    padding: 10px 8px !important;
+    font-size: 12px !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .btn-forgot {
+    width: auto !important;
+    min-width: 120px !important;
+    max-width: 140px !important;
+    background: #fd7e14 !important;
+    color: white !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+  
+  .btn-signin {
+    width: auto !important;
+    min-width: 80px !important;
+    max-width: 100px !important;
+    background: #28a745 !important;
+    color: white !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* EXTRA ENFORCEMENT FOR ALL SCREEN SIZES */
+@media screen and (max-width: 1200px) {
+  .form-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+  }
+  
+  .btn-forgot,
+  .btn-signin {
+    display: inline-block !important;
+  }
+}
+
+/* Help Section */
+.help-section {
+  text-align: center;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.help-section p {
+  margin: 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.help-link {
+  background: none;
+  border: none;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.help-link:hover {
+  color: #0056b3;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Loading State */
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Focus States for Accessibility */
+.btn:focus,
+.form-input:focus,
+.help-link:focus {
+  outline: 2px solid #28a745;
+  outline-offset: 2px;
+}
+
+/* Smooth Transitions */
+* {
+  transition: all 0.2s ease;
+}
+
+/* FINAL OVERRIDE - ABSOLUTE PRIORITY FOR BUTTON LAYOUT */
+.login-card .form-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.login-card .form-actions .btn-forgot {
+  width: auto !important;
+  min-width: 120px !important;
+  max-width: 140px !important;
+  display: inline-block !important;
+  background: #fd7e14 !important;
+  color: white !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+
+.login-card .form-actions .btn-signin {
+  width: auto !important;
+  min-width: 80px !important;
+  max-width: 100px !important;
+  display: inline-block !important;
+  background: #28a745 !important;
+  color: white !important;
+  padding: 8px 16px !important;
+  font-size: 12px !important;
+}
+
+/* NUCLEAR OPTION - FORCE ON ALL DEVICES */
+html body .login-container .login-card .login-content .form-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+}
+
+html body .login-container .login-card .login-content .form-actions .btn {
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+/* CRITICAL: Force horizontal button layout on ALL mobile devices */
+@media screen and (max-width: 768px) {
+  .form-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  
+  .form-actions .btn-forgot {
+    flex: 0 0 65% !important;
+    width: 65% !important;
+    max-width: none !important;
+    display: inline-block !important;
+    font-size: 10px !important;
+  }
+  
+  .form-actions .btn-signin {
+    flex: 0 0 30% !important;
+    width: 30% !important;
+    max-width: none !important;
+    display: inline-block !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ULTRA SPECIFIC: Override any conflicting styles */
+@media screen and (max-width: 480px) {
+  body .login-card .login-content .form-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  
+  body .login-card .login-content .form-actions .btn-forgot,
+  body .login-card .login-content .form-actions .btn-signin {
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+  }
+  
+  body .login-card .login-content .form-actions .btn-forgot {
+    width: 65% !important;
+    flex: 0 0 65% !important;
+  }
+  
+  body .login-card .login-content .form-actions .btn-signin {
+    width: 30% !important;
+    flex: 0 0 30% !important;
+  }
+}

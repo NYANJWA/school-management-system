@@ -1,0 +1,460 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+.badge {
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-inactive {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.badge-present {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-absent {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.badge-late {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.badge-paid {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.badge-partial {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+/* Compact Admin Styles - Reduced Font Sizes */
+.main-content {
+  font-size: 13px;
+}
+
+.main-content h1 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.main-content h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.main-content h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.main-content h4 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.main-content table {
+  font-size: 12px;
+}
+
+.main-content table th {
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.main-content table td {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.main-content button {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.main-content .btn {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.main-content .btn-primary,
+.main-content .btn-success,
+.main-content .btn-danger,
+.main-content .btn-warning,
+.main-content .btn-info,
+.main-content .btn-secondary {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.main-content label {
+  font-size: 12px;
+}
+
+.main-content input,
+.main-content select,
+.main-content textarea {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.main-content .card {
+  font-size: 13px;
+}
+
+.main-content .card h2 {
+  font-size: 16px;
+}
+
+.main-content .card h3 {
+  font-size: 14px;
+}
+
+.main-content p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Compact Modal Styles */
+.modal-content {
+  font-size: 13px;
+}
+
+.modal-content h2 {
+  font-size: 16px;
+}
+
+.modal-content label {
+  font-size: 12px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* Compact Alert Styles */
+.alert {
+  font-size: 12px;
+  padding: 10px 15px;
+}
+
+/* Compact Form Styles */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* Compact Stats Grid */
+.stats-grid {
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Compact Quick Actions */
+.quick-actions {
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Compact Dashboard Grid */
+.dashboard-grid {
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* MOBILE-RESPONSIVE TABLES - EXTRA SMALL SIZING */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+.main-content table {
+  font-size: 10px !important;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.main-content table th {
+  padding: 4px 6px !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.main-content table td {
+  padding: 4px 6px !important;
+  font-size: 10px !important;
+  border: 1px solid #dee2e6;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+/* Extra compact buttons in tables */
+.main-content table .btn {
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+  margin: 1px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.main-content table .btn-sm {
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+}
+
+/* Compact badges in tables */
+.main-content table .badge {
+  font-size: 9px !important;
+  padding: 2px 4px !important;
+  white-space: nowrap;
+}
+
+/* Mobile-specific table adjustments */
+@media (max-width: 768px) {
+  .main-content table {
+    font-size: 9px !important;
+  }
+  
+  .main-content table th {
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+  }
+  
+  .main-content table td {
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+  }
+  
+  .main-content table .btn {
+    font-size: 8px !important;
+    padding: 1px 4px !important;
+  }
+  
+  .main-content table .badge {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+  }
+  
+  /* Stack table content vertically on very small screens */
+  .table-responsive {
+    border: 0;
+  }
+  
+  /* Hide less important columns on mobile */
+  .mobile-hide {
+    display: none !important;
+  }
+  
+  /* Compact form controls in mobile */
+  .main-content input,
+  .main-content select,
+  .main-content textarea {
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+  }
+  
+  .main-content .btn {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+  }
+  
+  /* Compact headers on mobile */
+  .main-content h1 {
+    font-size: 18px !important;
+  }
+  
+  .main-content h2 {
+    font-size: 14px !important;
+  }
+  
+  .main-content h3 {
+    font-size: 12px !important;
+  }
+}
+
+/* Ultra-compact for very small screens */
+@media (max-width: 480px) {
+  .main-content table {
+    font-size: 8px !important;
+  }
+  
+  .main-content table th,
+  .main-content table td {
+    padding: 2px 3px !important;
+    font-size: 8px !important;
+  }
+  
+  .main-content table .btn {
+    font-size: 7px !important;
+    padding: 1px 3px !important;
+  }
+  
+  .main-content table .badge {
+    font-size: 7px !important;
+    padding: 1px 2px !important;
+  }
+  
+  /* Further reduce spacing */
+  .card {
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .form-group {
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Horizontal scroll indicator for tables */
+.table-responsive::after {
+  content: "← Scroll horizontally to see more →";
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  color: #6c757d;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+@media (min-width: 769px) {
+  .table-responsive::after {
+    display: none;
+  }
+}
+
+/* Compact tab styles */
+.main-content .elearning-tabs .tab,
+.main-content .tabs .tab {
+  font-size: 11px !important;
+  padding: 6px 12px !important;
+}
+
+/* Compact filter controls */
+.main-content .card select,
+.main-content .card input {
+  font-size: 11px !important;
+  padding: 4px 6px !important;
+}
+
+/* Compact alert messages */
+.main-content .alert {
+  font-size: 11px !important;
+  padding: 8px 12px !important;
+}
+
+/* Compact loading and no-data messages */
+.main-content .loading,
+.main-content .no-data {
+  font-size: 12px !important;
+  padding: 15px !important;
+}
+
+/* Ensure text doesn't overflow in small cells */
+.main-content table td {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Allow important columns to be wider */
+.main-content table td.wide-column {
+  max-width: 200px;
+}
+
+/* Compact subject code styling */
+.main-content table td strong {
+  font-size: 10px !important;
+  font-weight: 600;
+}
+
+/* Mobile-friendly form layouts */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  
+  .form-actions {
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  
+  .form-actions .btn {
+    width: 100% !important;
+  }
+}
