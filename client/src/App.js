@@ -25,6 +25,7 @@ import TeacherLayout from './components/TeacherLayout';
 import DisciplineManagement from './components/DisciplineManagement';
 import SupportingStaff from './components/SupportingStaff';
 import StudentRequestsManagement from './components/StudentRequestsManagement';
+import SMSManagement from './components/SMSManagement';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -181,6 +182,10 @@ function App() {
           <Route 
             path="/student-requests" 
             element={user && user.role === 'admin' ? wrapWithLayout(<StudentRequestsManagement user={user} />) : <Navigate to="/login" />} 
+          />
+          <Route 
+            path="/admin/sms" 
+            element={user && user.role === 'admin' ? wrapWithLayout(<SMSManagement user={user} />) : <Navigate to="/login" />} 
           />
         </Routes>
       </div>

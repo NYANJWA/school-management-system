@@ -558,6 +558,10 @@ const initialize = () => {
     // Run e-learning tables migration
     const { createElearningTables } = require('../migrations/add_elearning_tables');
     createElearningTables();
+    
+    // Run SMS tables migration
+    const { createSMSTables } = require('../migrations/add_sms_tables');
+    createSMSTables();
   });
 };
 

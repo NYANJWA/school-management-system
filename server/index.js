@@ -26,6 +26,7 @@ const nominalListRoutes = require('./routes/nominalList');
 const disciplineRoutes = require('./routes/discipline');
 const supportingStaffRoutes = require('./routes/supportingStaff');
 const studentRequestsRoutes = require('./routes/studentRequests');
+const smsRoutes = require('./routes/sms');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -64,6 +65,7 @@ app.use('/api/admin', teacherSubjectsRoutes); // Admin routes for teacher assign
 app.use('/api/discipline', disciplineRoutes); // Discipline system routes
 app.use('/api/supporting-staff', supportingStaffRoutes); // Supporting staff routes
 app.use('/api/student-requests', studentRequestsRoutes); // Student requests management routes
+app.use('/api/sms', smsRoutes); // SMS notification routes
 
 // Serve uploaded files
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));

@@ -12,6 +12,7 @@ function AdminLayout({ user, children, onLogout }) {
     studentManagement: false,
     teacherManagement: false,
     financialManagement: false,
+    communications: false,
     supportStaff: false,
     settings: false,
     account: false
@@ -32,6 +33,7 @@ function AdminLayout({ user, children, onLogout }) {
       '/timetable': 'teacherManagement',
       '/fees': 'financialManagement',
       '/fee-structure': 'financialManagement',
+      '/admin/sms': 'communications',
       '/supporting-staff': 'supportStaff'
     };
     
@@ -233,6 +235,32 @@ function AdminLayout({ user, children, onLogout }) {
                 >
                   <span className="nav-icon">📄</span>
                   <span className="nav-text">Fee Structure</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Communications Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('communications')}
+            >
+              <span className="nav-icon">📱</span>
+              <span className="nav-text">Communications</span>
+              <span className={`expand-icon ${expandedSections.communications ? 'expanded' : ''}`}>
+                {expandedSections.communications ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.communications && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${isActive('/admin/sms') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/admin/sms')}
+                  style={{ '--hover-color': 'rgba(59, 130, 246, 0.2)' }}
+                >
+                  <span className="nav-icon">💬</span>
+                  <span className="nav-text">SMS Notifications</span>
                 </button>
               </div>
             )}

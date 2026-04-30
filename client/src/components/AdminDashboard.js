@@ -448,6 +448,24 @@ function AdminDashboard({ user }) {
                 <small style={{ fontSize: '9px', color: '#666' }}>View all subjects and assignments</small>
               </span>
             </a>
+            <a href="/admin/sms" className="action-btn action-btn-primary" style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              padding: '8px',
+              textDecoration: 'none',
+              border: '1px solid #667eea',
+              borderRadius: '6px',
+              backgroundColor: '#f8f9fa',
+              color: '#667eea',
+              transition: 'all 0.2s'
+            }}>
+              <span className="action-icon" style={{ fontSize: '16px', marginBottom: '4px' }}>📱</span>
+              <span className="action-text" style={{ textAlign: 'center' }}>
+                <strong style={{ fontSize: '11px', display: 'block', marginBottom: '2px' }}>SMS Notifications</strong>
+                <small style={{ fontSize: '9px', color: '#666' }}>Send SMS to students & parents</small>
+              </span>
+            </a>
           </div>
         </div>
 
