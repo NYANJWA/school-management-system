@@ -3,13 +3,23 @@ import axios from '../api/axios';
 import './Dashboard.css';
 
 function AdminDashboard({ user }) {
-  const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState({
+    totalStudents: 0,
+    totalTeachers: 0,
+    totalClasses: 0,
+    todayAttendance: { present: 0, total: 0 }
+  });
   const [classDistribution, setClassDistribution] = useState([]);
   const [attendanceTrends, setAttendanceTrends] = useState([]);
-  const [feeSummary, setFeeSummary] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [feeSummary, setFeeSummary] = useState({
+    total_fees: 0,
+    collected: 0,
+    pending: 0
+  });
+  const [loading, setLoading] = useState(false); // Start with false for immediate display
 
   useEffect(() => {
+    // Load data in background without blocking UI
     fetchAllData();
   }, []);
 
@@ -18,24 +28,26 @@ function AdminDashboard({ user }) {
       const token = localStorage.getItem('token');
       const headers = { Authorization: `Bearer ${token}` };
 
-      const [statsRes, classRes, attendanceRes, feeRes] = await Promise.all([
-        axios.get('/api/dashboard/stats', { headers }),
-        axios.get('/api/dashboard/class-distribution', { headers }),
-        axios.get('/api/dashboard/attendance-trends', { headers }),
-        axios.get('/api/dashboard/fee-summary', { headers })
-      ]);
+      // Single API call to get all dashboard data
+      const response = await axios.get('/api/dashboard/all-data', { headers });
+      const data = response.data;
 
-      console.log('Class Distribution Data:', classRes.data);
-      console.log('Class Distribution Length:', classRes.data.length);
-      setStats(statsRes.data);
-      setClassDistribution(classRes.data || []);
-      setAttendanceTrends(attendanceRes.data);
-      setFeeSummary(feeRes.data);
+      setStats(data.stats || {
+        totalStudents: 0,
+        totalTeachers: 0,
+        totalClasses: 0,
+        todayAttendance: { present: 0, total: 0 }
+      });
+      setClassDistribution(data.classDistribution || []);
+      setAttendanceTrends(data.attendanceTrends || []);
+      setFeeSummary(data.feeSummary || {
+        total_fees: 0,
+        collected: 0,
+        pending: 0
+      });
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      console.error('Error details:', error.response?.data);
-    } finally {
-      setLoading(false);
+      // Keep default values on error
     }
   };
 

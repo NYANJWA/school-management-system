@@ -50,6 +50,17 @@ function EnhancedStudentPortal({ user }) {
   const [profileImage, setProfileImage] = useState(null);
   const [disciplineStatus, setDisciplineStatus] = useState(null);
   const [isRestricted, setIsRestricted] = useState(false);
+  
+  // State for collapsible menu sections
+  const [expandedSections, setExpandedSections] = useState({
+    financials: false,
+    academics: false,
+    requests: false,
+    evaluation: false,
+    discipline: false,
+    settings: false,
+    account: false
+  });
 
   // Update URL and localStorage when section or tab changes
   useEffect(() => {
@@ -87,6 +98,30 @@ function EnhancedStudentPortal({ user }) {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [activeSection, activeTab]);
+
+  // Update expanded sections when activeSection changes
+  useEffect(() => {
+    // Auto-expand section when navigating to one of its items
+    const sectionMappings = {
+      'financials': 'financials',
+      'fee-structure': 'financials',
+      'academics': 'academics', 
+      'registration': 'academics',
+      'elearning': 'academics',
+      'requests': 'requests',
+      'evaluation': 'evaluation',
+      'discipline': 'discipline',
+      'settings': 'settings'
+    };
+    
+    const targetSection = sectionMappings[activeSection];
+    if (targetSection) {
+      setExpandedSections(prev => ({
+        ...prev,
+        [targetSection]: true
+      }));
+    }
+  }, [activeSection]);
 
   useEffect(() => {
     fetchStudentData();
@@ -196,6 +231,14 @@ function EnhancedStudentPortal({ user }) {
         window.dispatchEvent(event);
       }, 100);
     }
+  };
+
+  // Toggle section expansion
+  const toggleSection = (sectionName) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [sectionName]: !prev[sectionName]
+    }));
   };
 
   if (loading) {
@@ -329,118 +372,209 @@ function EnhancedStudentPortal({ user }) {
             <span className="nav-text">My Profile</span>
           </button>
 
+          {/* Financials Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Financials</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'financials' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('financials')}
+            <button 
+              className={`nav-section-header ${isRestricted ? 'disabled' : ''}`}
+              onClick={() => !isRestricted && toggleSection('financials')}
               disabled={isRestricted}
               style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-icon">💰</span>
-              <span className="nav-text">Fee Management</span>
+              <span className="nav-text">Financials</span>
+              <span className={`expand-icon ${expandedSections.financials ? 'expanded' : ''}`}>
+                {expandedSections.financials ? '▼' : '▶'}
+              </span>
             </button>
-            <button
-              className={`nav-item sub-item ${activeSection === 'fee-structure' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('fee-structure')}
-              disabled={isRestricted}
-              style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
-            >
-              <span className="nav-icon">📄</span>
-              <span className="nav-text">Fee Structure</span>
-            </button>
+            {expandedSections.financials && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'financials' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('financials')}
+                >
+                  <span className="nav-icon">💳</span>
+                  <span className="nav-text">Fee Management</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${activeSection === 'fee-structure' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('fee-structure')}
+                >
+                  <span className="nav-icon">📄</span>
+                  <span className="nav-text">Fee Structure</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Academics Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Academics</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'academics' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('academics')}
+            <button 
+              className={`nav-section-header ${isRestricted ? 'disabled' : ''}`}
+              onClick={() => !isRestricted && toggleSection('academics')}
               disabled={isRestricted}
               style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-icon">📚</span>
-              <span className="nav-text">Academic Records</span>
+              <span className="nav-text">Academics</span>
+              <span className={`expand-icon ${expandedSections.academics ? 'expanded' : ''}`}>
+                {expandedSections.academics ? '▼' : '▶'}
+              </span>
             </button>
-            <button
-              className={`nav-item sub-item ${activeSection === 'registration' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('registration')}
+            {expandedSections.academics && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'academics' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('academics')}
+                >
+                  <span className="nav-icon">📊</span>
+                  <span className="nav-text">Academic Records</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${activeSection === 'registration' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('registration')}
+                >
+                  <span className="nav-icon">📝</span>
+                  <span className="nav-text">Subject Registration</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${activeSection === 'elearning' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('elearning')}
+                >
+                  <span className="nav-icon">💻</span>
+                  <span className="nav-text">E-Learning</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Student Requests Section */}
+          <div className="nav-section">
+            <button 
+              className={`nav-section-header ${isRestricted ? 'disabled' : ''}`}
+              onClick={() => !isRestricted && toggleSection('requests')}
               disabled={isRestricted}
               style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-icon">📝</span>
-              <span className="nav-text">Subject Registration</span>
+              <span className="nav-text">Student Requests</span>
+              <span className={`expand-icon ${expandedSections.requests ? 'expanded' : ''}`}>
+                {expandedSections.requests ? '▼' : '▶'}
+              </span>
             </button>
-            <button
-              className={`nav-item sub-item ${activeSection === 'elearning' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('elearning')}
-              disabled={isRestricted}
-              style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
-            >
-              <span className="nav-icon">💻</span>
-              <span className="nav-text">E-Learning</span>
-            </button>
+            {expandedSections.requests && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'requests' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('requests')}
+                >
+                  <span className="nav-icon">📋</span>
+                  <span className="nav-text">My Requests</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Evaluation Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Student Requests</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'requests' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('requests')}
-              disabled={isRestricted}
-              style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
-            >
-              <span className="nav-icon">📝</span>
-              <span className="nav-text">My Requests</span>
-            </button>
-          </div>
-
-          <div className="nav-section">
-            <div className="nav-section-title">Evaluation</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'evaluation' ? 'active' : ''} ${isRestricted ? 'disabled' : ''}`}
-              onClick={() => handleNavigation('evaluation')}
+            <button 
+              className={`nav-section-header ${isRestricted ? 'disabled' : ''}`}
+              onClick={() => !isRestricted && toggleSection('evaluation')}
               disabled={isRestricted}
               style={{ opacity: isRestricted ? 0.5 : 1, cursor: isRestricted ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-icon">⭐</span>
-              <span className="nav-text">Subject Evaluation</span>
+              <span className="nav-text">Evaluation</span>
+              <span className={`expand-icon ${expandedSections.evaluation ? 'expanded' : ''}`}>
+                {expandedSections.evaluation ? '▼' : '▶'}
+              </span>
             </button>
+            {expandedSections.evaluation && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'evaluation' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('evaluation')}
+                >
+                  <span className="nav-icon">📊</span>
+                  <span className="nav-text">Subject Evaluation</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Discipline Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Discipline</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'discipline' ? 'active' : ''}`}
-              onClick={() => handleNavigation('discipline')}
-            >
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('discipline')}
             >
               <span className="nav-icon">⚠️</span>
-              <span className="nav-text">Discipline Status</span>
+              <span className="nav-text">Discipline</span>
+              <span className={`expand-icon ${expandedSections.discipline ? 'expanded' : ''}`}>
+                {expandedSections.discipline ? '▼' : '▶'}
+              </span>
             </button>
+            {expandedSections.discipline && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'discipline' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('discipline')}
+                >
+                  <span className="nav-icon">📋</span>
+                  <span className="nav-text">Discipline Status</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Settings Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Settings</div>
-            <button
-              className={`nav-item sub-item ${activeSection === 'settings' ? 'active' : ''}`}
-              onClick={() => setActiveSection('settings')}
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('settings')}
             >
               <span className="nav-icon">⚙️</span>
-              <span className="nav-text">Account Settings</span>
+              <span className="nav-text">Settings</span>
+              <span className={`expand-icon ${expandedSections.settings ? 'expanded' : ''}`}>
+                {expandedSections.settings ? '▼' : '▶'}
+              </span>
             </button>
+            {expandedSections.settings && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${activeSection === 'settings' ? 'active' : ''}`}
+                  onClick={() => handleNavigation('settings')}
+                >
+                  <span className="nav-icon">🔧</span>
+                  <span className="nav-text">Account Settings</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Account Section */}
           <div className="nav-section">
-            <div className="nav-section-title">Account</div>
-            <button
-              className="nav-item sub-item logout-button"
-              onClick={handleLogout}
-              title="Logout from student portal"
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('account')}
             >
-              <span className="nav-icon">🚪</span>
-              <span className="nav-text">Logout</span>
+              <span className="nav-icon">👤</span>
+              <span className="nav-text">Account</span>
+              <span className={`expand-icon ${expandedSections.account ? 'expanded' : ''}`}>
+                {expandedSections.account ? '▼' : '▶'}
+              </span>
             </button>
+            {expandedSections.account && (
+              <div className="nav-submenu">
+                <button
+                  className="nav-item sub-item logout-button"
+                  onClick={handleLogout}
+                  title="Logout from student portal"
+                >
+                  <span className="nav-icon">🚪</span>
+                  <span className="nav-text">Logout</span>
+                </button>
+              </div>
+            )}
           </div>
         </nav>
       </div>

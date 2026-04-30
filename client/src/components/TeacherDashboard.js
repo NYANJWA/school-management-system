@@ -3,11 +3,15 @@ import axios from 'axios';
 import './Dashboard.css';
 
 function TeacherDashboard({ user }) {
-  const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState({
+    totalStudents: 0,
+    totalClasses: 0,
+    todayAttendance: { present: 0, total: 0 }
+  });
   const [myClasses, setMyClasses] = useState([]);
   const [recentGrades, setRecentGrades] = useState([]);
   const [todaySchedule, setTodaySchedule] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false); // Start with false
 
   useEffect(() => {
     fetchTeacherData();
@@ -18,40 +22,26 @@ function TeacherDashboard({ user }) {
       const token = localStorage.getItem('token');
       const headers = { Authorization: `Bearer ${token}` };
 
-      // Fetch basic stats
-      const statsRes = await axios.get('/api/dashboard/stats', { headers });
-      setStats(statsRes.data);
+      // Single API call to get all teacher dashboard data
+      const response = await axios.get('/api/dashboard/teacher-data', { headers });
+      const data = response.data;
 
-      // Fetch all classes (teacher can see all)
-      const classesRes = await axios.get('/api/classes', { headers });
-      setMyClasses(classesRes.data.slice(0, 6)); // Show first 6 classes
-
-      // Fetch recent grades
-      const gradesRes = await axios.get('/api/grades', { 
-        headers,
-        params: { limit: 5 }
+      setStats(data.stats || {
+        totalStudents: 0,
+        totalClasses: 0,
+        todayAttendance: { present: 0, total: 0 }
       });
-      setRecentGrades(gradesRes.data.slice(0, 5));
-
-      // Fetch today's timetable
-      const today = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
-      const timetableRes = await axios.get('/api/timetable', { 
-        headers,
-        params: { day_of_week: today }
-      });
-      setTodaySchedule(timetableRes.data.slice(0, 5));
+      setMyClasses(data.myClasses || []);
+      setRecentGrades(data.recentGrades || []);
+      setTodaySchedule(data.todaySchedule || []);
 
     } catch (error) {
       console.error('Error fetching teacher dashboard data:', error);
-    } finally {
-      setLoading(false);
+      // Keep default values on error
     }
   };
 
-  if (loading) {
-    return <div className="loading">Loading teacher dashboard...</div>;
-  }
-
+  // Always render dashboard immediately
   const today = new Date().toLocaleDateString('en-US', { 
     weekday: 'long', 
     year: 'numeric', 

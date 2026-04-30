@@ -464,8 +464,8 @@ const initialize = () => {
       });
     };
 
-    // Set up curriculum after a short delay to ensure classes and subjects are inserted
-    setTimeout(setupClassCurriculum, 1000);
+    // Set up curriculum immediately to ensure classes and subjects are inserted
+    setupClassCurriculum();
 
     // Create fee structure tables
     db.run(`

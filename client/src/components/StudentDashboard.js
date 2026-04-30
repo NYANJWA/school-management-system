@@ -5,10 +5,10 @@ import './Dashboard.css';
 function StudentDashboard({ user }) {
   const [studentInfo, setStudentInfo] = useState(null);
   const [myGrades, setMyGrades] = useState([]);
-  const [myAttendance, setMyAttendance] = useState(null);
+  const [myAttendance, setMyAttendance] = useState({ present_days: 0, total_days: 0 });
   const [myTimetable, setMyTimetable] = useState([]);
   const [myFees, setMyFees] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false); // Start with false
 
   useEffect(() => {
     fetchStudentData();
@@ -20,12 +20,7 @@ function StudentDashboard({ user }) {
       const headers = { Authorization: `Bearer ${token}` };
 
       // Get current user's student record by user_id
-      // First, we need to get all students and find the one matching the current user
       const studentsRes = await axios.get('/api/students', { headers });
-      
-      // In a real scenario, the backend should have an endpoint like /api/students/me
-      // For now, we'll find the student by matching user data
-      // You should add user_id to the JWT token payload and use it to fetch the specific student
       const student = studentsRes.data.find(s => s.user_id === user.id) || studentsRes.data[0];
 
       if (student) {
@@ -33,32 +28,28 @@ function StudentDashboard({ user }) {
         student.admission_number = user.username;
         setStudentInfo(student);
 
-        // Fetch student grades
-        const gradesRes = await axios.get('/api/grades', {
-          headers,
-          params: { student_id: student.id }
-        });
-        setMyGrades(gradesRes.data);
+        // Make all remaining API calls in parallel for faster loading
+        const apiCalls = [
+          axios.get('/api/grades', { headers, params: { student_id: student.id } }),
+          axios.get(`/api/attendance/student/${student.id}`, { headers }),
+          axios.get('/api/fees', { headers, params: { student_id: student.id } })
+        ];
 
-        // Fetch student attendance summary
-        const attendanceRes = await axios.get(`/api/attendance/student/${student.id}`, { headers });
-        setMyAttendance(attendanceRes.data);
-
-        // Fetch student's class timetable
+        // Add timetable call if student has a class
         if (student.class_id) {
-          const timetableRes = await axios.get('/api/timetable', {
-            headers,
-            params: { class_id: student.class_id }
-          });
-          setMyTimetable(timetableRes.data);
+          apiCalls.push(axios.get('/api/timetable', { headers, params: { class_id: student.class_id } }));
         }
 
-        // Fetch student fees
-        const feesRes = await axios.get('/api/fees', {
-          headers,
-          params: { student_id: student.id }
-        });
-        setMyFees(feesRes.data);
+        const results = await Promise.all(apiCalls);
+        
+        setMyGrades(results[0].data);
+        setMyAttendance(results[1].data);
+        setMyFees(results[2].data);
+        
+        // Set timetable if it was fetched
+        if (results[3]) {
+          setMyTimetable(results[3].data);
+        }
       }
     } catch (error) {
       console.error('Error fetching student dashboard data:', error);
@@ -67,10 +58,7 @@ function StudentDashboard({ user }) {
     }
   };
 
-  if (loading) {
-    return <div className="loading">Loading student dashboard...</div>;
-  }
-
+  // Always render dashboard immediately
   if (!studentInfo) {
     return (
       <div className="main-content">

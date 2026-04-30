@@ -8,6 +8,15 @@ function TeacherLayout({ user, children, onLogout }) {
   const [teacherInfo, setTeacherInfo] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
+  
+  // State for collapsible menu sections
+  const [expandedSections, setExpandedSections] = useState({
+    teaching: false,
+    students: false,
+    academics: false,
+    settings: false,
+    account: false
+  });
 
   useEffect(() => {
     fetchTeacherInfo();
@@ -23,6 +32,28 @@ function TeacherLayout({ user, children, onLogout }) {
       window.removeEventListener('teacherProfileUpdated', handleProfileUpdate);
     };
   }, []);
+
+  // Auto-expand section when navigating to one of its items
+  useEffect(() => {
+    const sectionMappings = {
+      '/teacher-subjects': 'teaching',
+      '/timetable': 'teaching',
+      '/students': 'students',
+      '/classes': 'students',
+      '/attendance': 'students',
+      '/teacher-elearning': 'academics',
+      '/grades': 'academics',
+      '/teacher-settings': 'settings'
+    };
+    
+    const targetSection = sectionMappings[location.pathname];
+    if (targetSection) {
+      setExpandedSections(prev => ({
+        ...prev,
+        [targetSection]: true
+      }));
+    }
+  }, [location.pathname]);
 
   const fetchTeacherInfo = async () => {
     try {
@@ -46,6 +77,14 @@ function TeacherLayout({ user, children, onLogout }) {
     if (window.innerWidth <= 768) {
       setSidebarOpen(false);
     }
+  };
+
+  // Toggle section expansion
+  const toggleSection = (sectionName) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [sectionName]: !prev[sectionName]
+    }));
   };
 
   return (
@@ -99,77 +138,158 @@ function TeacherLayout({ user, children, onLogout }) {
             <span className="nav-text">Dashboard</span>
           </button>
 
-          <button
-            className={`nav-item ${isActive('/teacher-subjects') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/teacher-subjects')}
-          >
-            <span className="nav-icon">📚</span>
-            <span className="nav-text">My Subjects</span>
-          </button>
+          {/* Teaching Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('teaching')}
+            >
+              <span className="nav-icon">👨‍🏫</span>
+              <span className="nav-text">Teaching</span>
+              <span className={`expand-icon ${expandedSections.teaching ? 'expanded' : ''}`}>
+                {expandedSections.teaching ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.teaching && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${isActive('/teacher-subjects') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/teacher-subjects')}
+                >
+                  <span className="nav-icon">📚</span>
+                  <span className="nav-text">My Subjects</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${isActive('/timetable') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/timetable')}
+                >
+                  <span className="nav-icon">📅</span>
+                  <span className="nav-text">Timetable</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-          <button
-            className={`nav-item ${isActive('/teacher-elearning') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/teacher-elearning')}
-          >
-            <span className="nav-icon">💻</span>
-            <span className="nav-text">E-Learning</span>
-          </button>
+          {/* Students Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('students')}
+            >
+              <span className="nav-icon">👨‍🎓</span>
+              <span className="nav-text">Students</span>
+              <span className={`expand-icon ${expandedSections.students ? 'expanded' : ''}`}>
+                {expandedSections.students ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.students && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${isActive('/students') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/students')}
+                >
+                  <span className="nav-icon">👥</span>
+                  <span className="nav-text">Students</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${isActive('/classes') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/classes')}
+                >
+                  <span className="nav-icon">📖</span>
+                  <span className="nav-text">Classes</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${isActive('/attendance') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/attendance')}
+                >
+                  <span className="nav-icon">✓</span>
+                  <span className="nav-text">Attendance</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-          <button
-            className={`nav-item ${isActive('/students') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/students')}
-          >
-            <span className="nav-icon">👨‍🎓</span>
-            <span className="nav-text">Students</span>
-          </button>
+          {/* Academics Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('academics')}
+            >
+              <span className="nav-icon">🎓</span>
+              <span className="nav-text">Academics</span>
+              <span className={`expand-icon ${expandedSections.academics ? 'expanded' : ''}`}>
+                {expandedSections.academics ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.academics && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${isActive('/teacher-elearning') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/teacher-elearning')}
+                >
+                  <span className="nav-icon">💻</span>
+                  <span className="nav-text">E-Learning</span>
+                </button>
+                <button
+                  className={`nav-item sub-item ${isActive('/grades') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/grades')}
+                >
+                  <span className="nav-icon">📝</span>
+                  <span className="nav-text">Grades</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-          <button
-            className={`nav-item ${isActive('/classes') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/classes')}
-          >
-            <span className="nav-icon">📖</span>
-            <span className="nav-text">Classes</span>
-          </button>
+          {/* Settings Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('settings')}
+            >
+              <span className="nav-icon">⚙️</span>
+              <span className="nav-text">Settings</span>
+              <span className={`expand-icon ${expandedSections.settings ? 'expanded' : ''}`}>
+                {expandedSections.settings ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.settings && (
+              <div className="nav-submenu">
+                <button
+                  className={`nav-item sub-item ${isActive('/teacher-settings') ? 'active' : ''}`}
+                  onClick={() => handleNavigation('/teacher-settings')}
+                >
+                  <span className="nav-icon">🔧</span>
+                  <span className="nav-text">Account Settings</span>
+                </button>
+              </div>
+            )}
+          </div>
 
-          <button
-            className={`nav-item ${isActive('/attendance') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/attendance')}
-          >
-            <span className="nav-icon">✓</span>
-            <span className="nav-text">Attendance</span>
-          </button>
-
-          <button
-            className={`nav-item ${isActive('/grades') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/grades')}
-          >
-            <span className="nav-icon">📝</span>
-            <span className="nav-text">Grades</span>
-          </button>
-
-          <button
-            className={`nav-item ${isActive('/timetable') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/timetable')}
-          >
-            <span className="nav-icon">📅</span>
-            <span className="nav-text">Timetable</span>
-          </button>
-
-          <button
-            className={`nav-item ${isActive('/teacher-settings') ? 'active' : ''}`}
-            onClick={() => handleNavigation('/teacher-settings')}
-          >
-            <span className="nav-icon">⚙️</span>
-            <span className="nav-text">Settings</span>
-          </button>
-
-          <button
-            className="nav-item logout"
-            onClick={onLogout}
-          >
-            <span className="nav-icon">🚪</span>
-            <span className="nav-text">Logout</span>
-          </button>
+          {/* Account Section */}
+          <div className="nav-section">
+            <button 
+              className="nav-section-header"
+              onClick={() => toggleSection('account')}
+            >
+              <span className="nav-icon">👤</span>
+              <span className="nav-text">Account</span>
+              <span className={`expand-icon ${expandedSections.account ? 'expanded' : ''}`}>
+                {expandedSections.account ? '▼' : '▶'}
+              </span>
+            </button>
+            {expandedSections.account && (
+              <div className="nav-submenu">
+                <button
+                  className="nav-item sub-item logout-button"
+                  onClick={onLogout}
+                >
+                  <span className="nav-icon">🚪</span>
+                  <span className="nav-text">Logout</span>
+                </button>
+              </div>
+            )}
+          </div>
         </nav>
       </div>
 

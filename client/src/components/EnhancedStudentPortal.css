@@ -8,7 +8,7 @@
 
 /* Sidebar Styles */
 .portal-sidebar {
-  width: 250px;
+  width: 200px; /* Reduced from 250px */
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   transition: all 0.3s ease;
@@ -25,22 +25,22 @@
 }
 
 .sidebar-header {
-  padding: 20px 15px;
+  padding: 12px 10px; /* Reduced padding */
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .student-avatar {
-  width: 60px;
-  height: 60px;
+  width: 45px; /* Reduced from 60px */
+  height: 45px; /* Reduced from 60px */
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 18px; /* Reduced from 24px */
   font-weight: bold;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px; /* Reduced margin */
   border: 2px solid white;
   overflow: hidden;
   position: relative;
@@ -55,42 +55,51 @@
 
 .avatar-initials {
   color: white;
-  font-size: 24px;
+  font-size: 16px; /* Reduced from 24px */
   font-weight: bold;
 }
 
 .student-info h3 {
-  margin: 0 0 3px 0;
-  font-size: 14px;
+  margin: 0 0 2px 0;
+  font-size: 12px; /* Reduced from 14px */
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .student-info p {
   margin: 0;
-  font-size: 12px;
+  font-size: 10px; /* Reduced from 12px */
   opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .user-status {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 5px;
+  justify-content: center;
+  gap: 3px; /* Reduced gap */
+  margin-top: 3px; /* Reduced margin */
 }
 
 .status-indicator {
-  font-size: 8px;
+  font-size: 6px; /* Reduced from 8px */
 }
 
 .status-text {
-  font-size: 10px;
+  font-size: 8px; /* Reduced from 10px */
   opacity: 0.8;
 }
 
 .sidebar-nav {
-  padding: 15px 0;
+  padding: 10px 0; /* Reduced from 15px */
   overflow-y: auto;
-  height: calc(100vh - 140px);
+  height: calc(100vh - 100px); /* Adjusted for smaller header */
 }
 
 /* Custom scrollbar for sidebar */
@@ -112,21 +121,21 @@
 }
 
 .nav-section {
-  margin-bottom: 8px;
+  margin-bottom: 6px; /* Reduced from 8px */
 }
 
 .nav-section-title {
-  padding: 10px 15px 5px;
-  font-size: 10px;
+  padding: 8px 12px 4px; /* Reduced padding */
+  font-size: 9px; /* Reduced from 10px */
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px; /* Reduced from 1px */
   opacity: 0.7;
   font-weight: 600;
 }
 
 .nav-item {
   width: 100%;
-  padding: 8px 15px;
+  padding: 6px 12px; /* Reduced padding */
   background: none;
   border: none;
   color: white;
@@ -135,13 +144,22 @@
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px; /* Reduced from 8px */
+  font-size: 11px; /* Reduced from 12px */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-item .nav-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
 }
 
 .nav-item.sub-item {
-  padding-left: 25px;
-  font-size: 11px;
+  padding-left: 20px; /* Reduced from 25px */
+  font-size: 10px; /* Reduced from 11px */
 }
 
 .nav-item:hover {
@@ -177,13 +195,104 @@
 }
 
 .nav-icon {
-  font-size: 16px;
+  font-size: 14px; /* Reduced from 16px */
+  flex-shrink: 0;
+}
+
+/* Collapsible Menu Styles */
+.nav-section-header {
+  width: 100%;
+  padding: 8px 12px; /* Reduced padding */
+  background: none;
+  border: none;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px; /* Reduced from 12px */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px; /* Reduced from 0.5px */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-section-header .nav-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  margin-right: 5px;
+}
+
+.nav-section-header:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(1px); /* Reduced from 2px */
+}
+
+.nav-section-header.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-section-header.disabled:hover {
+  background: none;
+  transform: none;
+}
+
+.expand-icon {
+  font-size: 8px; /* Reduced from 10px */
+  transition: transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+.expand-icon.expanded {
+  transform: rotate(0deg);
+}
+
+.nav-submenu {
+  background: rgba(0, 0, 0, 0.1);
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  margin-left: 12px; /* Reduced from 15px */
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
+
+.nav-submenu .nav-item {
+  padding: 6px 16px; /* Reduced padding */
+  font-size: 10px; /* Reduced from 11px */
+  border-left: none;
+}
+
+.nav-submenu .nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(2px); /* Reduced from 3px */
+}
+
+.nav-submenu .nav-item.active {
+  background: rgba(255, 255, 255, 0.25);
+  border-left: 3px solid white;
+  font-weight: 600;
 }
 
 /* Portal Content */
 .portal-content {
   flex: 1;
-  margin-left: 250px;
+  margin-left: 200px; /* Updated from 250px to match new sidebar width */
   transition: margin-left 0.3s ease;
 }
 
@@ -3790,5 +3899,193 @@
   .editor-footer {
     padding: 4px 8px;
     font-size: 10px;
+  }
+}
+
+/* Mobile Responsive Styles for Sidebar */
+@media (max-width: 768px) {
+  .portal-sidebar {
+    width: 180px; /* Even smaller on mobile */
+  }
+  
+  .sidebar-header {
+    padding: 8px 6px; /* Further reduced padding */
+  }
+  
+  .student-avatar {
+    width: 35px; /* Smaller avatar on mobile */
+    height: 35px;
+    font-size: 14px;
+    margin: 0 auto 6px;
+  }
+  
+  .avatar-initials {
+    font-size: 12px;
+  }
+  
+  .student-info h3 {
+    font-size: 10px; /* Smaller text */
+    margin: 0 0 1px 0;
+  }
+  
+  .student-info p {
+    font-size: 8px; /* Smaller text */
+  }
+  
+  .user-status {
+    gap: 2px;
+    margin-top: 2px;
+  }
+  
+  .status-indicator {
+    font-size: 5px;
+  }
+  
+  .status-text {
+    font-size: 7px;
+  }
+  
+  .sidebar-nav {
+    padding: 8px 0;
+    height: calc(100vh - 80px); /* Adjusted for smaller header */
+  }
+  
+  .nav-item {
+    padding: 5px 8px; /* Smaller padding */
+    gap: 4px;
+    font-size: 9px; /* Smaller font */
+  }
+  
+  .nav-item .nav-text {
+    font-size: 9px;
+  }
+  
+  .nav-item.sub-item {
+    padding-left: 16px;
+    font-size: 8px;
+  }
+  
+  .nav-section-header {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+  
+  .nav-section-header .nav-text {
+    font-size: 9px;
+  }
+  
+  .expand-icon {
+    font-size: 7px;
+  }
+  
+  .nav-icon {
+    font-size: 12px; /* Smaller icons */
+  }
+  
+  .nav-submenu {
+    margin-left: 8px;
+  }
+  
+  .nav-submenu .nav-item {
+    padding: 4px 12px;
+    font-size: 8px;
+  }
+  
+  .portal-content {
+    margin-left: 180px; /* Match mobile sidebar width */
+  }
+  
+  .portal-sidebar.closed + .portal-content {
+    margin-left: 0;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+  .portal-sidebar {
+    width: 160px; /* Even smaller for very small screens */
+  }
+  
+  .sidebar-header {
+    padding: 6px 4px;
+  }
+  
+  .student-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+    margin: 0 auto 4px;
+  }
+  
+  .avatar-initials {
+    font-size: 10px;
+  }
+  
+  .student-info h3 {
+    font-size: 9px;
+  }
+  
+  .student-info p {
+    font-size: 7px;
+  }
+  
+  .nav-item {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+  
+  .nav-item .nav-text {
+    font-size: 8px;
+  }
+  
+  .nav-item.sub-item {
+    padding-left: 12px;
+    font-size: 7px;
+  }
+  
+  .nav-section-header {
+    padding: 5px 6px;
+    font-size: 8px;
+  }
+  
+  .nav-section-header .nav-text {
+    font-size: 8px;
+  }
+  
+  .nav-icon {
+    font-size: 10px;
+  }
+  
+  .expand-icon {
+    font-size: 6px;
+  }
+  
+  .portal-content {
+    margin-left: 160px;
+  }
+}
+
+/* Prevent text overflow and ensure proper wrapping */
+.nav-item .nav-text,
+.nav-section-header .nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Ensure sidebar doesn't break layout on very small screens */
+@media (max-width: 320px) {
+  .portal-sidebar {
+    width: 140px;
+  }
+  
+  .portal-content {
+    margin-left: 140px;
+  }
+  
+  .nav-item .nav-text,
+  .nav-section-header .nav-text {
+    font-size: 7px;
   }
 }
