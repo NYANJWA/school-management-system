@@ -6,6 +6,7 @@ function AdminDashboard({ user }) {
   const [stats, setStats] = useState({
     totalStudents: 0,
     totalTeachers: 0,
+    totalSupportStaff: 0,
     totalClasses: 0,
     todayAttendance: { present: 0, total: 0 }
   });
@@ -26,18 +27,30 @@ function AdminDashboard({ user }) {
   const fetchAllData = async () => {
     try {
       const token = localStorage.getItem('token');
-      const headers = { Authorization: `Bearer ${token}` };
+      console.log('Fetching dashboard data with token:', token ? 'Token exists' : 'No token');
 
       // Single API call to get all dashboard data
-      const response = await axios.get('/api/dashboard/all-data', { headers });
+      const response = await axios.get('/api/dashboard/all-data');
+      
+      console.log('Full response:', response);
+      console.log('Response data:', response.data);
+      console.log('Stats from response:', response.data.stats);
+
+      // The response.data already contains the unwrapped data
       const data = response.data;
 
-      setStats(data.stats || {
-        totalStudents: 0,
-        totalTeachers: 0,
-        totalClasses: 0,
-        todayAttendance: { present: 0, total: 0 }
-      });
+      // Update stats with the data from backend
+      if (data.stats) {
+        console.log('Setting stats to:', data.stats);
+        setStats({
+          totalStudents: data.stats.totalStudents || 0,
+          totalTeachers: data.stats.totalTeachers || 0,
+          totalSupportStaff: data.stats.totalSupportStaff || 0,
+          totalClasses: data.stats.totalClasses || 0,
+          todayAttendance: data.stats.todayAttendance || { present: 0, total: 0 }
+        });
+      }
+      
       setClassDistribution(data.classDistribution || []);
       setAttendanceTrends(data.attendanceTrends || []);
       setFeeSummary(data.feeSummary || {
@@ -45,9 +58,12 @@ function AdminDashboard({ user }) {
         collected: 0,
         pending: 0
       });
+
+      console.log('Stats state updated successfully');
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      // Keep default values on error
+      console.error('Error details:', error.response?.data);
+      console.error('Make sure the backend server is running on port 5000');
     }
   };
 
@@ -73,12 +89,12 @@ function AdminDashboard({ user }) {
           </div>
         </div>
 
-        {/* Main Statistics */}
+        {/* Main Statistics Cards */}
         <div className="stats-grid">
           <div className="stat-card stat-card-primary">
             <div className="stat-icon students">👨‍🎓</div>
             <div className="stat-info">
-              <h3>{stats?.totalStudents || 0}</h3>
+              <h3>{stats.totalStudents}</h3>
               <p>Total Students</p>
               <span className="stat-trend">Active enrollment</span>
             </div>
@@ -87,32 +103,18 @@ function AdminDashboard({ user }) {
           <div className="stat-card stat-card-success">
             <div className="stat-icon teachers">👨‍🏫</div>
             <div className="stat-info">
-              <h3>{stats?.totalTeachers || 0}</h3>
+              <h3>{stats.totalTeachers}</h3>
               <p>Total Teachers</p>
               <span className="stat-trend">Teaching staff</span>
             </div>
           </div>
 
           <div className="stat-card stat-card-info">
-            <div className="stat-icon classes">📚</div>
+            <div className="stat-icon support">👥</div>
             <div className="stat-info">
-              <h3>{stats?.totalClasses || 0}</h3>
-              <p>Total Classes</p>
-              <span className="stat-trend">Active classes</span>
-            </div>
-          </div>
-
-          <div className="stat-card stat-card-warning">
-            <div className="stat-icon attendance">✓</div>
-            <div className="stat-info">
-              <h3>{stats?.todayAttendance?.present || 0}/{stats?.todayAttendance?.total || 0}</h3>
-              <p>Today's Attendance</p>
-              <span className="stat-trend">
-                {stats?.todayAttendance?.total > 0 
-                  ? `${((stats.todayAttendance.present / stats.todayAttendance.total) * 100).toFixed(1)}%`
-                  : '0%'
-                }
-              </span>
+              <h3>{stats.totalSupportStaff}</h3>
+              <p>Total Support Staff</p>
+              <span className="stat-trend">Supporting team</span>
             </div>
           </div>
         </div>
