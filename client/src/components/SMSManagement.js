@@ -41,11 +41,15 @@ const SMSManagement = () => {
       fetchClassRecipients(selectedClass);
     } else if (recipientType === 'all') {
       fetchAllRecipients();
+    } else if (recipientType === 'individual') {
+      // Fetch all recipients for individual selection
+      fetchAllRecipients();
     }
   }, [recipientType, selectedClass]);
 
   useEffect(() => {
     updatePreview();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTemplate, templateData, customMessage]);
 
   const fetchSettings = async () => {
@@ -95,19 +99,36 @@ const SMSManagement = () => {
 
   const fetchClassRecipients = async (classId) => {
     try {
+      console.log('Fetching class recipients for class:', classId);
       const response = await axios.get(`/api/sms/recipients/class/${classId}`);
+      console.log('Class recipients response:', response.data);
       setAvailableRecipients(response.data);
     } catch (error) {
       console.error('Error fetching class recipients:', error);
+      console.error('Error response:', error.response?.data);
+      setMessage({ 
+        type: 'error', 
+        text: `Failed to load class recipients: ${error.response?.data?.error || error.message}` 
+      });
+      setAvailableRecipients([]);
     }
   };
 
   const fetchAllRecipients = async () => {
     try {
+      console.log('Fetching all recipients...');
       const response = await axios.get('/api/sms/recipients/all');
+      console.log('Recipients response:', response.data);
       setAvailableRecipients(response.data);
     } catch (error) {
       console.error('Error fetching all recipients:', error);
+      console.error('Error response:', error.response?.data);
+      console.error('Error status:', error.response?.status);
+      setMessage({ 
+        type: 'error', 
+        text: `Failed to load recipients: ${error.response?.data?.error || error.message}` 
+      });
+      setAvailableRecipients([]);
     }
   };
 
@@ -190,7 +211,7 @@ const SMSManagement = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('/api/sms/test', { phone: testPhone });
+      await axios.post('/api/sms/test', { phone: testPhone });
       setMessage({ type: 'success', text: 'Test SMS sent successfully!' });
     } catch (error) {
       setMessage({ type: 'error', text: error.response?.data?.error || 'Failed to send test SMS' });
@@ -246,7 +267,9 @@ const SMSManagement = () => {
           >
             <option value="">-- Select Class --</option>
             {classes.map(cls => (
-              <option key={cls.id} value={cls.id}>{cls.name}</option>
+              <option key={cls.id} value={cls.id}>
+                {cls.name} {cls.section ? `(${cls.section})` : ''} - {cls.student_count || 0} students
+              </option>
             ))}
           </select>
         </div>
@@ -255,20 +278,48 @@ const SMSManagement = () => {
       {recipientType === 'individual' && (
         <div className="form-group">
           <label>Select Recipients</label>
-          <select 
-            multiple 
-            value={selectedRecipients}
-            onChange={(e) => setSelectedRecipients(Array.from(e.target.selectedOptions, option => parseInt(option.value)))}
-            className="form-control"
-            style={{ height: '150px' }}
-          >
-            {availableRecipients.map(recipient => (
-              <option key={`${recipient.type}-${recipient.id}`} value={recipient.id}>
-                {recipient.name} ({recipient.type}) - {recipient.phone}
-              </option>
-            ))}
-          </select>
-          <small>Hold Ctrl/Cmd to select multiple</small>
+          {availableRecipients.length === 0 ? (
+            <div>
+              <p className="text-muted">Loading recipients...</p>
+              <p className="text-muted" style={{ fontSize: '12px' }}>
+                If this takes too long, check that:
+                <br/>• Backend server is running
+                <br/>• You are logged in as admin
+                <br/>• Students have phone numbers in the database
+              </p>
+            </div>
+          ) : (
+            <>
+              <select 
+                multiple 
+                value={selectedRecipients}
+                onChange={(e) => setSelectedRecipients(Array.from(e.target.selectedOptions, option => parseInt(option.value)))}
+                className="form-control"
+                style={{ height: '150px' }}
+              >
+                {availableRecipients.map((recipient, index) => (
+                  <option key={`${recipient.type}-${recipient.id}-${index}`} value={recipient.id}>
+                    {recipient.name} ({recipient.type}) - {recipient.phone || 'No phone'}
+                  </option>
+                ))}
+              </select>
+              <small>Hold Ctrl/Cmd to select multiple recipients. {selectedRecipients.length} selected.</small>
+            </>
+          )}
+        </div>
+      )}
+
+      {recipientType === 'all' && (
+        <div className="alert alert-info">
+          <strong>Sending to all students and parents</strong>
+          <p>Total recipients: {availableRecipients.length}</p>
+        </div>
+      )}
+
+      {recipientType === 'class' && selectedClass && (
+        <div className="alert alert-info">
+          <strong>Sending to entire class</strong>
+          <p>Total recipients: {availableRecipients.length}</p>
         </div>
       )}
 

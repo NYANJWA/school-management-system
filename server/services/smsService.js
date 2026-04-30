@@ -211,9 +211,13 @@ class SMSService {
       // Send SMS via Africa's Talking
       const options = {
         to: [formattedPhone],
-        message: message,
-        from: settings.sender_id || undefined
+        message: message
       };
+
+      // Only add sender ID if not in test mode and sender ID exists
+      if (!settings.test_mode && settings.sender_id) {
+        options.from = settings.sender_id;
+      }
 
       const result = await this.sms.send(options);
       
